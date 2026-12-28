@@ -2,6 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+/* V 6.8: this app keeps its own saved data, apart from Nickey Professional Dispatch on the same site.
+   What was already on the phone is copied once; the originals are left alone. */
+(function(){
+  var P='nickeyv3:',MAIN=false;
+  var K=['nickeyDispatchFormState','currentDriver','fuelStations','nickeySavedRecords','weeklyDeductions','nickeyCustomers','nickeyTrailers','nickeyTrailerInspectionDraft','nickeyInspectionHistory','nickeyLatestInspection','nickeyIntermodalDraft','nickeyIntermodalHistory','nickeyDraftLoad','exportFormat','ndsync_accessToken','ndsync_userEmail'];
+  var ls,S=window.Storage&&Storage.prototype;
+  try{ls=window.localStorage}catch(e){return}
+  if(!S||!ls)return;
+  var get=S.getItem,set=S.setItem,del=S.removeItem,made=[];
+  try{
+    if(!get.call(ls,P+'copied')){
+      if(!MAIN)return; // the main screen makes the copy, so an older main screen still open is not left behind
+      K.forEach(function(k){var v=get.call(ls,k);if(v!==null&&get.call(ls,P+k)===null){set.call(ls,P+k,v);made.push(P+k)}});
+      set.call(ls,P+'copied','1');
+    }
+  }catch(e){made.forEach(function(k){del.call(ls,k)});return}
+  function map(s,k){return s===ls&&K.indexOf(String(k))>=0?P+k:k}
+  S.getItem=function(k){return get.call(this,map(this,k))};
+  S.setItem=function(k,v){return set.call(this,map(this,k),v)};
+  S.removeItem=function(k){return del.call(this,map(this,k))};
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>Intermodal Inspection - Nickey Dispatch V 6.0</title>
 <meta name="theme-color" content="#000000">
