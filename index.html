@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
-/* V 6.9: this app keeps its own saved data, apart from Nickey Professional Dispatch on the same site.
+/* V 7.0: this app keeps its own saved data, apart from Nickey Professional Dispatch on the same site.
    What was already on the phone is copied once; the originals are left alone. */
 (function(){
   var P='nickeyv3:',MAIN=true;
@@ -26,7 +26,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Nickey Professional Dispatch V 6.9</title>
+<title>Nickey Professional Dispatch V 7.0</title>
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512-2.png">
@@ -153,7 +153,7 @@ body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:#eee;min-he
 </head>
 <body>
 <div class="splash-overlay" id="splashOverlay">
-  <div class="splash-title">NICKEY DISPATCH<div class="splash-version">V 6.9</div></div>
+  <div class="splash-title">NICKEY DISPATCH<div class="splash-version">V 7.0</div></div>
   <div class="splash-truck-wrap">
     <img class="splash-truck-img" id="splashTruckImg" alt="">
     <div class="splash-flames"></div>
@@ -162,7 +162,7 @@ body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:#eee;min-he
   <div class="splash-loading"><span></span><span></span><span></span></div>
 </div>
 <div class="hdr">
-  <div class="hdr-logo">NICKEY DISPATCH <span style="font-size:16px;color:#ffd700">V 6.9</span></div>
+  <div class="hdr-logo">NICKEY DISPATCH <span style="font-size:16px;color:#ffd700">V 7.0</span></div>
   <div style="display:flex;align-items:center;gap:12px;">
     <div class="driver-badge" id="driverBadge">👤 Loading...</div>
     <div class="hamburger" onclick="toggleMenu()">☰</div>
@@ -309,7 +309,7 @@ body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:#eee;min-he
     <div class="menu-item" onclick="toggleMenu();openPayPercent()">💵 My Pay Percent</div>
     <div class="menu-item" onclick="openSettings()">⚙️ Settings</div>
     <div class="menu-item" onclick="changeDriverName()">👤 Change Driver Name</div>
-    <div class="menu-item" onclick="checkForUpdate()">🔄 Check for update (V 6.9)</div>
+    <div class="menu-item" onclick="checkForUpdate()">🔄 Check for update (V 7.0)</div>
     <div class="menu-item" onclick="clearForm()" style="color:#ff8888;">🗑️ Clear Form</div>
   </div>
 </div>
@@ -881,7 +881,7 @@ document.getElementById('splashTruckImg').src=TRUCK_IMG;
 setTimeout(()=>{document.getElementById('splashOverlay').classList.add('hidden');setTimeout(()=>{document.getElementById('splashOverlay').style.display='none'},700)},2500);
 let currentDriver="",savedRecords=[],editingRecordIdx=-1;
 /* Built-in places and pay, as of the Dec 6 pay sheets. */
-const BUILT_IN_CUSTOMERS=[{name:"Cytec Mount Joy Tennessee",limit:0,pay:800,address:""},{name:"Foster Farms Farmerville Louisiana",limit:5100,pay:1220,address:""},{name:"Harrison Produce Bethlehem Georgia",limit:5400,pay:1807.20,address:""},{name:"Hydrox Elgin Illinois",limit:0,pay:2256,address:""},{name:"Lincoln Premium Produce Fremont Nebraska",limit:7400,pay:3068,address:""},{name:"Maxson",limit:0,pay:388.80,address:""},{name:"Moore Jack Jasper Alabama",limit:5400,pay:848.80,address:""},{name:"Mountaire Lumber Bridge",limit:5600,pay:3116.80,address:""},{name:"Mountaire Siler City",limit:5400,pay:2876.80,address:""},{name:"Pecola",limit:0,pay:1264.80,address:""},{name:"Pilgrim's Pride De Queen Arkansas",limit:5100,pay:1175.20,address:""},{name:"P.L. Developments Piedmont South Carolina",limit:9500,pay:2052,address:""},{name:"Purdue Pocahontas Arkansas",limit:5300,pay:552,address:""},{name:"V.I.J.O.N. Smyrna Tennessee",limit:5000,pay:948,address:""},{name:"Washburn Tunnel Wastewater Facility Pasadena Texas",limit:5500,pay:2403.20,address:""},{name:"Wolf River",limit:0,pay:352,address:""},{name:"WSC",limit:0,pay:200,address:""},{name:"Clarksville Tennessee Wastewater",limit:0,pay:960,address:""},{name:"House of Raeford Arcadia Louisiana",limit:0,pay:1317.60,address:""},{name:"Mitsubishi Chemical Memphis Tennessee",limit:0,pay:260,address:""},{name:"Mount Holly New Jersey Wastewater",limit:0,pay:4508,address:""},{name:"Peco Bay Springs Mississippi",limit:0,pay:1120,address:""},{name:"Peco Food's Pocahontas AR",limit:0,pay:552,address:""},{name:"Perdue Dillon SC",limit:0,pay:3260,address:""},{name:"Perdue Food's Lewiston North Carolina",limit:0,pay:3480,address:""},{name:"Perdue Perry Georgia",limit:0,pay:2240,address:""},{name:"Pilgrim's Pride Nacogdoches Texas",limit:0,pay:1817.60,address:""},{name:"pilgrims Lufkin Texas",limit:0,pay:1868.80,address:""},{name:"polychemie",limit:0,pay:1360,address:""},{name:"Purdue Cromwell Ky",limit:0,pay:1264,address:""},{name:"Tyson Dardanelle Arkansas",limit:0,pay:885.60,address:""}];
+const BUILT_IN_CUSTOMERS=[{name:"Cytec Mount Joy Tennessee",limit:5300,pay:800,address:""},{name:"Foster Farms Farmerville Louisiana",limit:5100,pay:1220,address:""},{name:"Harrison Produce Bethlehem Georgia",limit:5400,pay:1807.20,address:""},{name:"Hydrox Elgin Illinois",limit:9500,pay:2256,address:""},{name:"Lincoln Premium Produce Fremont Nebraska",limit:7400,pay:3068,address:""},{name:"Maxson",limit:5400,pay:388.80,address:""},{name:"Moore Jack Jasper Alabama",limit:5400,pay:848.80,address:""},{name:"Mountaire Lumber Bridge",limit:5600,pay:3116.80,address:""},{name:"Mountaire Siler City",limit:5400,pay:2876.80,address:""},{name:"Pecola",limit:0,pay:1264.80,address:""},{name:"Pilgrim's Pride De Queen Arkansas",limit:5100,pay:1175.20,address:""},{name:"P.L. Developments Piedmont South Carolina",limit:9500,pay:2052,address:""},{name:"Purdue Pocahontas Arkansas",limit:5300,pay:552,address:""},{name:"V.I.J.O.N. Smyrna Tennessee",limit:5000,pay:948,address:""},{name:"Washburn Tunnel Wastewater Facility Pasadena Texas",limit:5500,pay:2403.20,address:""},{name:"Wolf River",limit:0,pay:352,address:""},{name:"WSC",limit:0,pay:200,address:""},{name:"Clarksville Tennessee Wastewater",limit:0,pay:960,address:""},{name:"House of Raeford Arcadia Louisiana",limit:5000,pay:1317.60,address:""},{name:"Mitsubishi Chemical Memphis Tennessee",limit:0,pay:260,address:""},{name:"Mount Holly New Jersey Wastewater",limit:5500,pay:4508,address:""},{name:"Peco Bay Springs Mississippi",limit:5000,pay:1120,address:""},{name:"Peco Food's Pocahontas AR",limit:5300,pay:552,address:""},{name:"Perdue Dillon SC",limit:5500,pay:3260,address:""},{name:"Perdue Food's Lewiston North Carolina",limit:5300,pay:3480,address:""},{name:"Perdue Perry Georgia",limit:0,pay:2240,address:""},{name:"Pilgrim's Pride Nacogdoches Texas",limit:5600,pay:1817.60,address:""},{name:"pilgrims Lufkin Texas",limit:5300,pay:1868.80,address:""},{name:"polychemie",limit:0,pay:1360,address:""},{name:"Purdue Cromwell Ky",limit:1680,pay:1264,address:""},{name:"Tyson Dardanelle Arkansas",limit:4500,pay:885.60,address:""}];
 /* Older built-in pay, so a phone that still holds it gets the new figure. A figure typed in by hand is kept. */
 const PREVIOUS_PAY={"Mountaire Siler City": [4000.0], "P.L. Developments Piedmont South Carolina": [2256.0]};
 const RATES_DATE="2026-12-06";
@@ -1248,6 +1248,7 @@ function updateCustomerField(index, field, value) {
   } else {
     customers[index][field] = value;
   }
+  if (field === "limit") customers[index].limitCleared = !(customers[index].limit > 0);
   if (!saveList("nickeyCustomers", customers)) alert("Could not save the change. The phone's storage may be full.");
   populateCustomerDropdown();
   if (window.ndShowSite) ndShowSite();
@@ -1262,6 +1263,8 @@ function loadSavedCustomers() {
   BUILT_IN_CUSTOMERS.forEach(b => {
     const c = customers.find(x => sameName(x.name, b.name));
     if (!c) { customers.push(builtInCustomer(b)); return; }
+    /* A blank tank limit takes the built-in one; a saved or deliberately blanked one is left alone. */
+    if (b.limit && !(Number(c.limit) > 0) && !c.limitCleared) c.limit = b.limit;
     if (newRates && (!(Number(c.pay) > 0) || (PREVIOUS_PAY[b.name] || []).some(p => payAt(p) === Number(c.pay)))) c.pay = payAt(b.pay);
   });
   sortCustomers();
@@ -1340,7 +1343,7 @@ function sendEmail() {
     }
   }
 
-  body += `\n\nSent from Nickey Dispatch V 6.9`;
+  body += `\n\nSent from Nickey Dispatch V 7.0`;
 
   const subject = `Dispatch Report - ${state.tki || 'Trailer'} - ${date}`;
 
@@ -1350,7 +1353,7 @@ function sendEmail() {
 
 /* === UPDATES ===
    version.json holds the newest version number. Change it together with APP_VERSION. */
-const APP_VERSION="6.9";
+const APP_VERSION="7.0";
 let pendingVersion="";
 function isNewer(a,b){const x=String(a).split("."),y=String(b).split(".");for(let i=0;i<Math.max(x.length,y.length);i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d>0}return false}
 async function latestVersion(){const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return String((await r.json()).version)}
